@@ -1,0 +1,106 @@
+import ProductItem from "./cc2/ProductItem";
+import ProductList from "./cc2/ProductList";
+import img1 from "./cc2/img.jpg"
+{/*
+import { useState } from 'react';
+import RecipForm from './Components/RecipForm';
+import RecipList from './Components/RecipList';
+import RecipeFilter from './Components/RecipeFilter';
+import img from './Components/R.jpg';
+*/}
+function App() {
+{/*
+  const [recipes, setRecipes] = useState([
+    { id: 1, img: img, title:"Pizza", category:"Plat", ing:["Tomate","Mozza"], diff:"Facile", des:"Délicieuse" },
+    { id: 2, img: img, title:"Tacos", category:"Plat", ing:["Poulet","Fromage"], diff:"Moyenne", des:"Délicieux" },
+    { id: 3, img: img, title:"Crêpes", category:"Dessert", ing:["Farine","Lait","Œufs"], diff:"Facile", des:"Sucré" }
+  ]);
+
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("");
+  const [showForm, setShowForm] = useState(false);
+  const [editingRecipe, setEditingRecipe] = useState(null);
+
+  // Filtrage
+  const filteredRecipes = recipes.filter(r => 
+    r.title.toLowerCase().includes(search.toLowerCase()) &&
+    (category === "" || r.category === category)
+  );
+
+  function handleAdd(newRecette){
+    setRecipes(prev => [...prev, { ...newRecette, id: Date.now() }]);
+  }
+
+  function handleUpdate(updated){
+    setRecipes(prev => prev.map(r => r.id === updated.id ? updated : r));
+  }
+
+  function handleEdit(r){
+    setEditingRecipe(r);
+    setShowForm(true);
+  }
+
+  return (
+    <div style={{ padding:"20px" }}>
+      <RecipeFilter 
+        search={search} 
+        setSearch={setSearch} 
+        category={category} 
+        setCategory={setCategory} 
+      />
+
+      <button 
+        onClick={()=>{ setEditingRecipe(null); setShowForm(true); }} 
+        style={{ marginBottom:"20px", padding:"10px 15px", borderRadius:"8px", cursor:"pointer" }}
+      >
+        Ajouter recette
+      </button>
+
+      {showForm && (
+        <RecipForm 
+          recipe={editingRecipe}
+          onAdd={handleAdd}
+          onUpdate={handleUpdate}
+          onClose={()=>setShowForm(false)}
+        />
+      )}
+
+      <RecipList 
+        recipes={filteredRecipes} 
+        setRecipes={setRecipes} 
+        onEdit={handleEdit} 
+      />
+    </div>
+  );*/}
+<ProductList/>
+}
+
+export default App;
+
+
+
+import ProductFilter from "./cc2/ProductFilter";
+import ProductForm from "./cc2/ProductForm";
+import ProductList from "./cc2/ProductList";
+import {useState} from 'react'
+
+function App() {
+  const [products,setproducts]=useState([])
+
+  return (
+    <div className="App">
+      <h1>Ma Liste de Produits</h1>
+      <ProductFilter />
+      <ProductList />
+       <ProductForm 
+        onAdd={handleAddProduct}
+        
+       />
+    </div>
+  );
+  function handleAddProduct(nouveaupro){
+    setproducts(prev=>[...prev,{...nouveaupro}])
+  }
+}
+
+export default App;
